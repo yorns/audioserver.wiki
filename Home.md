@@ -1,17 +1,46 @@
 # Welcome to the audioserver wiki!
 
-How to start:
+How to start and to use:
+
+First of all, you have to decide, what system you want to set up:
+
+Zero Player for Raspberry Pi Zero Wifi:<br>
+- Accesspoint provided by ZeroPlayer. This means, you don't have to configure anything, but you need to connect to the ZeroPlayer Accesspoint to start playing.  
+- Wifi Access to an existing Accesspoint. This means, you need to do some extra configruation for your Accesspoint.
+
+If you want to create a full Raspberry Pi zero Wifi image, please switch to [Zero Player Build](https://github.com/yorns/zeroPlayerBuild) . It is not part of this wiki.
+
+Audio Player on your local host:
+This means, you use your local PC for playback. Here you can configure multiple files 
+
+This point is what this wiki concentrate on.
+
+
+***
+
+Get the sources:
+
+``` bash
+git checkout 
+```
 
 compile audioServer with cmake. 
 
+``` bash
+cd audioServer
+mkdir build
+cd build 
+cmake ..
+make -j8
+sudo make install
+```
+
 The following direktories will be created (cmake/createdirs.cmake):
 
+``` bash
+$ ls -la /usr/local/var/audioserver/
 drwxr-xr-x 7 root root 4096 Mär 12 13:21 html
-
 drwxrwxrwx 2 root root 4096 Mär 12 14:26 mp3
-
 drwxrwxrwx 2 root root 4096 Mär  7 14:06 playlist
-
 drwxrwxrwx 2 root root 4096 Apr 14 15:40 stream
-
-- this looks to ugly - stop writing here - 
+```
