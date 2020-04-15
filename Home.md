@@ -18,13 +18,13 @@ This point is what this wiki concentrate on.
 
 ***
 
-Get the sources:
+Get the sources from the git repository:
 
 ``` bash
-git checkout 
+git checkout -b wifi_client https://github.com/yorns/audioserver.git
 ```
 
-compile audioServer with cmake. 
+compile audioServer with cmake:
 
 ``` bash
 cd audioServer
@@ -44,3 +44,25 @@ drwxrwxrwx 2 root root 4096 Mär 12 14:26 mp3
 drwxrwxrwx 2 root root 4096 Mär  7 14:06 playlist
 drwxrwxrwx 2 root root 4096 Apr 14 15:40 stream
 ```
+
+now you can start the audio server.
+
+from build directory
+``` bash
+$ ./audioServer 0.0.0.0 8080 /usr/local/var/audioserver
+```
+## Description:
+- **0.0.0.0** is the interface ip address, the server should receive connection from (0.0.0.0 is "every interface")
+- **8080** is the listening tcp port
+- **/usr/local/var/audioserver** is the base path for the server itself, where he can find everything, that is needed (audio files, playlists, html skeleton for the player interface).
+
+or from installation directory leaf out **./**:
+``` bash
+$ audioServer 0.0.0.0 8080 /usr/local/var/audioserver
+```
+if you use the mpv interface (normally gstreamer is used), you need to start mpv befor on a different shell:
+``` bash
+$ mpv --no-video --idle=yes --input-ipc-server=/tmp/mpvsocket
+```
+after that, you can follow up with audioServer default interface usage.
+
