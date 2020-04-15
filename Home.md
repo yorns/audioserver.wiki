@@ -66,3 +66,6 @@ $ mpv --no-video --idle=yes --input-ipc-server=/tmp/mpvsocket
 ```
 after that, you can follow up with audioServer default interface usage.
 
+for the impation:
+start your favorite webbrowser with the url:
+``http://localhost:8080``
