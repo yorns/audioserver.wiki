@@ -1,71 +1,31 @@
 # Welcome to the audioserver wiki!
 
-How to start and to use:
+This page is more informal that the official readme.
 
-First of all, you have to decide, what system you want to set up:
+To setup the system, please visit https://github.com/yorns/audioserver/blob/master/README.md
 
-Zero Player for Raspberry Pi Zero Wifi:<br>
-- Accesspoint provided by ZeroPlayer. This means, you don't have to configure anything, but you need to connect to the ZeroPlayer Accesspoint to start playing.  
-- Wifi Access to an existing Accesspoint. This means, you need to do some extra configruation for your Accesspoint.
+This wiki is more a Q&A for special information arround the audioServer.
 
-If you want to create a full Raspberry Pi zero Wifi image, please switch to [Zero Player Build](https://github.com/yorns/zeroPlayerBuild) . It is not part of this wiki.
+## Q: What is the easiest way to use my mp3 files with the the audioServer?
 
-Audio Player on your local host:
-This means, you use your local PC for playback. Here you can configure multiple files 
+Easiest is, to copy or link all your files to the directory
 
-This point is what this wiki concentrate on.
+on raspberry pi systems:
+```/var/audioserver/audioMp3```
+
+on most host systems:
+```/usr/local/var/audioserver/audioMp3```
+
+The **audioServer** depends on id3 tags (with title, performer, album and cover art). Therefor every file needs to have these information available. If there is no cover available within the file, the system uses the ```unknown.png``` image within the ```html/img``` directory.
+
+## Q: How are the files presented on the webpage?
+
+All files are sorted by there album name. So every album is presented. Additionally, there are Playlists defined in m3u or json format. These are show with the group as well.
+
+## Q: I have a huge number of albums, how can I find them?
+
+There is a select area in the beginning of the webpage. Whenever you type, a best match is done on performer and album name. The input is case insensitive. There can be multiple blocks and these blocks can be seperated by space. All blocks are "AND" connected.
 
 
-***
 
-Get the sources from the git repository:
-
-``` bash
-git checkout -b wifi_client https://github.com/yorns/audioserver.git
-```
-
-compile audioServer with cmake:
-
-``` bash
-cd audioServer
-mkdir build
-cd build 
-cmake ..
-make -j8
-sudo make install
-```
-
-The following direktories will be created (cmake/createdirs.cmake):
-
-``` bash
-$ ls -la /usr/local/var/audioserver/
-drwxr-xr-x 7 root root 4096 Mär 12 13:21 html
-drwxrwxrwx 2 root root 4096 Mär 12 14:26 mp3
-drwxrwxrwx 2 root root 4096 Mär  7 14:06 playlist
-drwxrwxrwx 2 root root 4096 Apr 14 15:40 stream
-```
-
-now you can start the audio server.
-
-from build directory
-``` bash
-$ ./audioServer 0.0.0.0 8080 /usr/local/var/audioserver
-```
-## Description:
-- **0.0.0.0** is the interface ip address, the server should receive connection from (0.0.0.0 is "every interface")
-- **8080** is the listening tcp port
-- **/usr/local/var/audioserver** is the base path for the server itself, where he can find everything, that is needed (audio files, playlists, html skeleton for the player interface).
-
-or from installation directory leaf out **./**:
-``` bash
-$ audioServer 0.0.0.0 8080 /usr/local/var/audioserver
-```
-if you use the mpv interface (normally gstreamer is used), you need to start mpv befor on a different shell:
-``` bash
-$ mpv --no-video --idle=yes --input-ipc-server=/tmp/mpvsocket
-```
-after that, you can follow up with audioServer default interface usage.
-
-for the impation:
-start your favorite webbrowser with the url:
-``http://localhost:8080``
+ 
