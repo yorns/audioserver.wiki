@@ -26,6 +26,44 @@ All files are sorted by there album name. So every album is presented. Additiona
 
 There is a select area in the beginning of the webpage. Whenever you type, a best match is done on performer and album name. The input is case insensitive. There can be multiple blocks and these blocks can be seperated by space. All blocks are "AND" connected.
 
+## Q: Can I use the audioServer on my host system
 
+YES!
 
- 
+you need to keep some little things in mind:
+* install taglib with development environment
+* install gcc/g++ and cmake
+* Install boost > 1.71 from ```https://www.boost.org/users/download/```. 
+  Here are the steps, for the unpatient (boost packet is unpacket and you entered the directory)
+  ```
+  ./bootstrap.sh --prefix=path/to/installation/prefix (e.g. **/opt/boost**)
+  sudo ./b2 install
+  ```
+* Install the audioServer from scratch
+  ```
+  git clone https://github.com/yorns/audioserver.git
+  cd audioserver
+  mkdir build
+  cd build
+  cmake ..
+  # you may need to set the boost path:
+  cmake -DBOOST_DIR=/opt/boost ..
+  make -j8
+  sudo make install 
+  ```
+* change config if you want to start it as normal user with more debug output (with your prefered editor):
+
+ ```sudo vim /usr/local/etc/audioserver.json```
+
+  e.g. to this:
+  ```
+  {
+	"IpAddress": "0.0.0.0",
+	"Port": "8080",
+	"BasePath": "/usr/local/var/audioserver",
+	"LogLevel": "debug",
+	"EnableCache": false,
+	"AudioInterface": "gst"
+  }
+  ```
+
