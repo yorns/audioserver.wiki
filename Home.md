@@ -31,7 +31,7 @@ There is a select area in the beginning of the webpage. Whenever you type, a bes
 YES!
 
 you need to keep some little things in mind:
-* install taglib with development environment
+* install taglib, mpv and gst with development environment
 * install gcc/g++ and cmake
 * Install boost > 1.71 from ```https://www.boost.org/users/download/```. 
   Here are the steps, for the unpatient (boost packet is unpacket and you entered the directory)
@@ -52,18 +52,17 @@ you need to keep some little things in mind:
   sudo make install 
   ```
 * change config if you want to start it as normal user with more debug output (with your prefered editor):
-
- ```sudo vim /usr/local/etc/audioserver.json```
-
+  ```sudo vim /usr/local/etc/audioserver.json```
   e.g. to this:
   ```
   {
 	"IpAddress": "0.0.0.0",
-	"Port": "8080",
-	"BasePath": "/usr/local/var/audioserver",
-	"LogLevel": "debug",
-	"EnableCache": false,
+	"Port": "**8080**",
+	"BasePath": "**/usr/local/var/audioserver**",
+	"LogLevel": "**debug**",
+	"EnableCache": **false**,
 	"AudioInterface": "gst"
   }
   ```
-
+* run the server by:
+  ```./audioServer /usr/local/etc/audioserver.json```
