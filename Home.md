@@ -59,10 +59,10 @@ you need to keep some little things in mind:
   ```
   {
 	"IpAddress": "0.0.0.0",
-	"Port": "**8080**",
-	"BasePath": "**/usr/local/var/audioserver**",
-	"LogLevel": "**debug**",
-	"EnableCache": **false**,
+	"Port": "8080",
+	"BasePath": "/usr/local/var/audioserver",
+	"LogLevel": "debug",
+	"EnableCache": false,
 	"AudioInterface": "gst"
   }
   ```
