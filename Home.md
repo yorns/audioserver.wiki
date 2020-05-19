@@ -52,7 +52,9 @@ you need to keep some little things in mind:
   sudo make install 
   ```
 * change config if you want to start it as normal user with more debug output (with your prefered editor):
-  ```sudo vim /usr/local/etc/audioserver.json```
+  ```
+  sudo vim /usr/local/etc/audioserver.json
+  ```
   e.g. to this:
   ```
   {
@@ -65,4 +67,6 @@ you need to keep some little things in mind:
   }
   ```
 * run the server by:
-  ```./audioServer /usr/local/etc/audioserver.json```
+  ```
+  audioServer /usr/local/etc/audioserver.json
+  ```
