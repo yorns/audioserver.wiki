@@ -31,7 +31,7 @@ There is a select area in the beginning of the webpage. Whenever you type, a bes
 YES!
 
 you need to keep some little things in mind:
-* install taglib, mpv and gst with development environment
+* install taglib and gstreamer with development environment
 * install gcc/g++ and cmake
 * Install boost > 1.71 from ```https://www.boost.org/users/download/```. 
   Here are the steps, for the unpatient (boost packet is unpacket and you entered the directory)
