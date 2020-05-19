@@ -70,3 +70,10 @@ you need to keep some little things in mind:
   ```
   audioServer /usr/local/etc/audioserver.json
   ```
+
+* open the server with your webbrowser on page:
+  ```
+  http://localhost:8080
+  ```
+
+
