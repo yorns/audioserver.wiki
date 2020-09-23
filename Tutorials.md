@@ -33,6 +33,10 @@ now start the server
 audioServer /usr/local/etc/audioserver.json
 ```
 
+Now you can access your audio library by opening your browser and using the url
+
+```http://localhost:8080```
+
 DONE!
 
 # import your music library
