@@ -20,7 +20,7 @@ The **audioServer** depends on id3 tags (with title, performer, album and cover 
 
 ## Q: How are the files presented on the webpage?
 
-All files are sorted by there album name. So every album is presented. Additionally, there are Playlists defined in m3u or json format. These are show with the group as well.
+The start page always shows all playlists (or albums), that are marked with **playlist** (playlists read from the playlist directory are marked as **playlist** automatically.
 
 ## Q: I have a huge number of albums, how can I find them?
 
