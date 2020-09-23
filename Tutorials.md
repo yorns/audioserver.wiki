@@ -47,5 +47,24 @@ then you can copy, move or link you audio files to the directory ```/usr/local/v
 
 File or directory names are unimportant. All audio item information is taken from the files ID3 information.
 
+With the next server start, the audio library will be loaded. If caching is enabled within the config file, the cache entries will be generated on startup.
+
 # import audio streams
+
+audio streams can be set with a json file in the directory <base>/audioJon
+
+The files must be in json format, must end with ```.json``` and must follow the form:
+```
+{
+        "Id": "d4e66ab5-e3ae-4dc0-9a25-3abcf3cf1db4",
+        "Title": "WDR3",
+        "Album": "WDR Stream",
+        "Performer": "WDR",
+        "Extension": ".png",
+        "AlbumCreation": false,
+        "TrackNo": 1,
+        "AllTrackNo": 24,
+        "Url": "http://wdr-wdr3-live.icecast.wdr.de/wdr/wdr3/live/mp3/128/stream.mp3",
+        "Image": "iVBORw[...]"
+}
 
