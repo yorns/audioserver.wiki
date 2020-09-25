@@ -385,7 +385,14 @@ Result:
 ]
 ```
 
+# Request all playlists
+
+Example Call:
+```Bash
 curl http://localhost:8080/playlist?showLists
+```
+Result:
+```JSON
 {
   "playlists": [
     {
@@ -474,9 +481,16 @@ curl http://localhost:8080/playlist?showLists
     }
   ]
 }
+```
 
+# Request a playlist by ID
 
+Example Call:
+```Bash
 curl http://localhost:8080/playlist?show=c3aa110b-ed29-4793-a27d-68927a26292f
+```
+Result:
+```JSON
 [
   {
     "album": "Jamais Seule",
@@ -575,23 +589,41 @@ curl http://localhost:8080/playlist?show=c3aa110b-ed29-4793-a27d-68927a26292f
     "uid": "ee5fb664-9cbf-40ed-954c-7043f0926049"
   }
 ]
+```
+# Change active playlist to playlist with given ID
 
+Example Code:
+```Bash
 curl http://localhost:8080/playlist?change=c3aa110b-ed29-4793-a27d-68927a26292f
+```
+Result:
+```JSON
 {"result": "ok"}
-
-
-
-Interact with files
-
-# play a file
-mplayer http://localhost:8080/audio/716ede52-1945-4975-802f-0168808effec.mp3
-
-# request a plain playlist
-curl http://localhost:8080/pl/fa753377-e3a0-4790-915e-be167f0822e4.m3u
-
-# set wifi
+```
+# Interact with wifi configuration
+```
 curl -XPOST "http://localhost:8080/wifi?ssid=hallo&psk=012345678"
+```
+Result:
+```
+{"result": "ok"}
+```
 
-Tag:
-read Tag lists for items
-add tags to songs
+# Interact with Filesystem
+
+## Play a file externally from unique ID
+```Bash
+mplayer http://localhost:8080/audio/716ede52-1945-4975-802f-0168808effec.mp3
+```
+
+## Request a plain playlist by unique ID
+```Bash
+curl http://localhost:8080/pl/fa753377-e3a0-4790-915e-be167f0822e4.m3u
+```
+
+
+# Tag file configuration
+
+## generate file
+
+<performer>:<album>:<title> <tag>
