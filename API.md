@@ -82,7 +82,7 @@ Direct message to stop an audio file
 
 ### Request Audio File Information by Unique ID
 
-Example call
+<span style="color:orange;">Example Call</span>
 ```Bash
 curl http://localhost:8080/database?uid=ee5fb664-9cbf-40ed-954c-7043f0926049
 ```
@@ -100,7 +100,14 @@ Result
 ]
 ```
 
+### Request Audio File Information search by Album Name
+
+Example Call
+```Bash
 curl http://localhost:8080/database?album=Beautiful%20Imperfection
+```
+Result
+```JSON
 [
   {
     "album": "Beautiful Imperfection",
@@ -175,8 +182,14 @@ curl http://localhost:8080/database?album=Beautiful%20Imperfection
     "uid": "87b42a89-4f24-493f-8ff6-9201052f93a9"
   }
 ]
+```
 
+### Request Audio File Information search by Title Name
+```Bash
 curl http://localhost:8080/database?title=Dreamer%20girl
+```
+Result
+```JSON
 [
   {
     "album": "Beautiful Imperfection",
@@ -187,8 +200,15 @@ curl http://localhost:8080/database?title=Dreamer%20girl
     "uid": "e0396b8a-39c2-49f0-a945-e3459448a901"
   }
 ]
+```
 
+### Request Audio File Information search by performer Name
+Example Call:
+```Bash
 curl http://localhost:8080/database?performer=Depeche%20Mode
+```
+Result
+```JSON
 [
   {
     "album": "Delta Machine (Deluxe)",
@@ -255,8 +275,15 @@ curl http://localhost:8080/database?performer=Depeche%20Mode
     "uid": "9af9f826-1b55-491a-b8d9-b5cc8eb5a4de"
   }
 ]
+```
+### Request Audio File Information by overall search
 
+Example Call:
+```Bash
 curl http://localhost:8080/database?overall=Delta%20Machine%20%28Deluxe%29
+```
+Result
+```JSON
 [
   {
     "album": "Delta Machine (Deluxe)",
@@ -323,22 +350,31 @@ curl http://localhost:8080/database?overall=Delta%20Machine%20%28Deluxe%29
     "uid": "9af9f826-1b55-491a-b8d9-b5cc8eb5a4de"
   }
 ]
+```
 
 
-Interact with player
+## Interact with player
 
+```
 curl -XPOST localhost:8080/player?play=true
+{ "result": "ok" }
+
 curl -XPOST localhost:8080/player?pause=true
 curl -XPOST localhost:8080/player?stop=true
 curl -XPOST localhost:8080/player?volume=20
 curl -XPOST localhost:8080/player?prev=true
 curl -XPOST localhost:8080/player?next=true
+```
 
+## Interaction with playlist
 
-Interaction with playlist:
-
-identical to curl http://localhost:8080/database?albumList=magma
+Example call:
+```Bash
 curl http://localhost:8080/playlist?albumList=magma
+identical to curl http://localhost:8080/database?albumList=magma
+```
+Result:
+```JSON
 [
   {
     "album": "Magma",
@@ -347,6 +383,7 @@ curl http://localhost:8080/playlist?albumList=magma
     "uid": "fa753377-e3a0-4790-915e-be167f0822e4"
   }
 ]
+```
 
 curl http://localhost:8080/playlist?showLists
 {
