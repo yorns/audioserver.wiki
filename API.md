@@ -6,6 +6,10 @@ There are a number of Communication Channels available with the audio server
 * fileserver
 
 # SNC Communication
+## More information about the simple network communication system at
+[SNC Project Page](https://github.com/yorns/snc)
+
+SNC communicates on UPD with a system wide brocker.
 
 ## Information posted by the audio server
 Broadcast Information about the actual player status:
