@@ -5,81 +5,6 @@ There are a number of Communication Channels available with the audio server
 * SNC (Simple Network Communication)
 * fileserver
 
-# SNC Communication
-## More information about the simple network communication system at
-[SNC Project Page](https://github.com/yorns/snc)
-
-SNC communicates on UPD with a system wide brocker.
-
-## Information posted by the audio server
-Broadcast Information about the actual player status:
-```JSON
-{
-  "SongBroadcastMessage": {
-    "album": "Delta Machine (Deluxe)",
-    "cover": "/img/e42332fb-568d-4e91-a434-cfa61d6d0cd5.jpeg",
-    "curPlaylistID": "6269a0f9-ab40-4312-a9af-67f32f1d7e10",
-    "loop": false,
-    "paused": false,
-    "performer": "Depeche Mode",
-    "playing": true,
-    "playlistID": "6269a0f9-ab40-4312-a9af-67f32f1d7e10",
-    "position": 9221,
-    "shuffle": false,
-    "songID": "e42332fb-568d-4e91-a434-cfa61d6d0cd5",
-    "title": "My Little Universe",
-    "volume": 80
-  }
-}
-```
-
-## Information received by the audio server
-
-Broadcast Information about the wifi status.
-```JSON
-{
-  "SsidMessage": [
-    "netwprk A",
-    "network B",
-    "network C",
-    "network D"
-  ]
-}
-```
-
-Direct message to start an audio file (name driven)
-
-```JSON
-{
-  "CmdMsg": "start",
-  "data": {
-    "album": "Moon Safari",
-    "position": 0,
-    "title": "Talisman"
-  }
-}
-```
-
-Direct message to start an audio file (ID driven)
-
-```JSON
-{
-  "CmdMsg": "start",
-  "data": {
-    "albumID": "6269a0f9-ab40-4312-a9af-67f32f1d7e10",
-    "position": 0,
-    "titleID": "e42332fb-568d-4e91-a434-cfa61d6d0cd5"
-  }
-}
-```
-Direct message to stop an audio file
-
-```JSON
-{
-  "CmdMsg": "stop"
-}
-```
-
 # REST API
 
 ## Interact with database:
@@ -612,6 +537,85 @@ Result:
 ```
 {"result": "ok"}
 ```
+
+# SNC Communication
+## More information 
+
+about the simple network communication system at
+
+[SNC Project Page](https://github.com/yorns/snc)
+
+SNC communicates on UPD with a system wide brocker.
+
+## Information posted by the audio server
+Broadcast Information about the actual player status:
+```JSON
+{
+  "SongBroadcastMessage": {
+    "album": "Delta Machine (Deluxe)",
+    "cover": "/img/e42332fb-568d-4e91-a434-cfa61d6d0cd5.jpeg",
+    "curPlaylistID": "6269a0f9-ab40-4312-a9af-67f32f1d7e10",
+    "loop": false,
+    "paused": false,
+    "performer": "Depeche Mode",
+    "playing": true,
+    "playlistID": "6269a0f9-ab40-4312-a9af-67f32f1d7e10",
+    "position": 9221,
+    "shuffle": false,
+    "songID": "e42332fb-568d-4e91-a434-cfa61d6d0cd5",
+    "title": "My Little Universe",
+    "volume": 80
+  }
+}
+```
+
+## Information received by the audio server
+
+Broadcast Information about the wifi status.
+```JSON
+{
+  "SsidMessage": [
+    "netwprk A",
+    "network B",
+    "network C",
+    "network D"
+  ]
+}
+```
+
+Direct message to start an audio file (name driven)
+
+```JSON
+{
+  "CmdMsg": "start",
+  "data": {
+    "album": "Moon Safari",
+    "position": 0,
+    "title": "Talisman"
+  }
+}
+```
+
+Direct message to start an audio file (ID driven)
+
+```JSON
+{
+  "CmdMsg": "start",
+  "data": {
+    "albumID": "6269a0f9-ab40-4312-a9af-67f32f1d7e10",
+    "position": 0,
+    "titleID": "e42332fb-568d-4e91-a434-cfa61d6d0cd5"
+  }
+}
+```
+Direct message to stop an audio file
+
+```JSON
+{
+  "CmdMsg": "stop"
+}
+```
+
 
 # Interact with Filesystem
 
