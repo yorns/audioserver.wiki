@@ -1,3 +1,6 @@
+**Note:** For zero server on the raspberry pi, please also have a look here:
+[start on raspberry pi with a generated image ](https://github.com/yorns/zeroPlayerBuild/wiki/Get-started-and-work-with-the-zero-player)
+
 # Quick start for the desktop
 
 checkout, compile and install project:
