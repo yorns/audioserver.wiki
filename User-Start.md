@@ -14,13 +14,32 @@ Now there are two posibilities:
 
 After that, your audio files should be available.
 
+---
+
+To find your files, use the search string.
+
+Normally, it uses matching on Album and Performer. The output is always (a list of) albums.
+
+You can use the Reverse Polish Notation ( https://en.wikipedia.org/wiki/Reverse_Polish_notation ) with algebra signs (only | and &)
+
+Example: 
+`Tschick Biedermann Schatzinsel | | |`
+
+gives all Albums with "Tschik" or "Biedermann" or "Schatzinsel" in its name/performer.
+
+In case, there are more albums, all will be shown.
+
 Have fun!
+
+---
 
 **For Experts:**
 
 * Add Playlists
 * Add Internet Streams
 * Insert Covers/Images to Playlists or Internet streams
+* Use Tags
+* Use Reversed Polish Notation for playlists creation
 
 **Why no https**
 
