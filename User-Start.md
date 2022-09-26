@@ -17,10 +17,12 @@ After that, your audio files should be available.
 Have fun!
 
 **For Experts:**
+
 * Add Playlists
 * Add Internet Streams
 * Insert Covers/Images to Playlists or Internet streams
 
 **Why no https**
+
 On an old raspberry pi or raspberry pi zero, the https is encription/decryption consumes some computational power. There was and will be an https version available to support secure connections. On a local use, this is not necessary, I guess.
 
